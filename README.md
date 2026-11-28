@@ -45,7 +45,7 @@ python scripts/smoke_mpc.py --backend torch --device cpu
 
 For JAX, install requirements-jax-cpu.txt and select --backend jax. The usage guide covers CUDA, tensor interfaces, and training integration.
 
-On November 17, 2026, the extracted code was checked against the pinned upstream version and the Python files passed syntax checks. The packaging environment lacked PyTorch and JAX. The solver example and GPU benchmarks still need to run. Speed and policy-quality claims for a new task require measurements on that task.
+On November 17, 2026, the extracted code was checked against the pinned upstream version and the Python files passed syntax checks. On November 24, both backends passed the CPU smoke test on Windows with Python 3.12 on a synthetic bounded one-dimensional system. The [usage guide](pi-n-mpc/USAGE.en.md#cpu-validation) records the commands and numerical checks. GPU benchmarks and validation in a target robot task are pending.
 
 ## Body-part masking and motion completion
 
@@ -86,6 +86,7 @@ This history records changes to tool functionality, algorithms, interfaces, depe
 |---|---|---|---|
 | 2026-07-28 | yuitoDavid | Created the repository | Creation date retained from the original README |
 | 2026-11-18 | yuitoDavid+dsh+codex | Added the πⁿMPC and body-part motion-completion packages | [Commit 1e5b920](https://github.com/yuitoDavid/git/commit/1e5b920). Validation status appears in each tool's guide |
+| 2026-11-24 | Codex | Verified the πⁿMPC PyTorch and JAX CPU examples | [Validation commands and results](pi-n-mpc/USAGE.en.md#cpu-validation) |
 
 </details>
 
@@ -134,7 +135,7 @@ python scripts/smoke_mpc.py --backend torch --device cpu
 
 JAX 路径安装 requirements-jax-cpu.txt，运行时选择 --backend jax。CUDA、张量接口和训练接法见该目录的使用说明。
 
-2026-11-17 整理时已核对固定版本源码并检查 Python 语法。整理环境缺少 PyTorch、JAX，求解算例与 GPU 基准待运行。迁移到新任务后的速度和策略收益以该任务的对照实测为依据。
+2026-11-17 整理时已核对固定版本源码并检查 Python 语法。2026-11-24 在 Windows、Python 3.12 上，两个后端均通过了带限幅的一维合成系统 CPU 自检。[使用说明](pi-n-mpc/使用说明.md#cpu-验证)记录命令与数值结果。GPU 基准和目标机器人任务验证待运行。
 
 ## 身体分组遮挡与动作补全
 
@@ -175,5 +176,6 @@ python scripts/complete_motion.py demo
 |---|---|---|---|
 | 2026-07-28 | yuitoDavid | 创建仓库 | 保留原 README 的创建日期 |
 | 2026-11-18 | yuitoDavid+dsh+codex | 收录 πⁿMPC 与身体分组动作补全两个资料包 | [提交 1e5b920](https://github.com/yuitoDavid/git/commit/1e5b920)，验证状态见各工具说明 |
+| 2026-11-24 | Codex | 验证 πⁿMPC 的 PyTorch 和 JAX CPU 算例 | [验证命令与结果](pi-n-mpc/使用说明.md#cpu-验证) |
 
 </details>

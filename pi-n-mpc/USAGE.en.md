@@ -38,6 +38,22 @@ On Linux or WSL, use .venv/bin/python. For JAX on CPU, install requirements-jax-
 
 The example solves a bounded one-dimensional integrator. It checks initial-state error, dynamics residual, input-bound violation, and objective improvement over zero control. Warm timing waits for GPU completion. Use it to check the interface, then evaluate robot performance with the target task's data and hardware.
 
+### CPU validation
+
+On November 24, 2026, PyTorch 2.10.0 and JAX 0.10.0 were installed from the supplied requirements on Windows with Python 3.12.14. Both backends passed the following checks run from this directory using the same synthetic one-dimensional system, with a batch size of 4 and a 10-step horizon.
+
+```powershell
+python scripts/smoke_mpc.py --backend torch --device cpu
+python scripts/smoke_mpc.py --backend jax --device cpu
+```
+
+| Backend | Initial-state error | Dynamics residual | Input-bound violation | Objective / zero-control objective |
+|---|---:|---:|---:|---:|
+| PyTorch | 0 | 2.36e-5 | 0 | 3.41 / 26.9 |
+| JAX | 1.74e-9 | 6.63e-7 | 6.26e-8 | 3.41 / 26.9 |
+
+GPU benchmarks and validation in a target robot task are pending.
+
 ## Tensor interface
 
 E is the number of environments, N the prediction horizon, and nx and nu the state and control dimensions. In PyTorch, ny is the tracked output dimension defined by C.

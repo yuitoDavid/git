@@ -1,3 +1,8 @@
+---
+name: pi-n-mpc
+description: Integrate, debug, or benchmark the πⁿMPC batched solver for predictive control tasks with linear-affine dynamics, quadratic costs, and supported componentwise constraints in closed-loop control or training-reference generation.
+---
+
 # πⁿMPC batched solver
 
 [简体中文](SKILL.md) | English

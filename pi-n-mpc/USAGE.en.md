@@ -69,7 +69,7 @@ E is the number of environments, N the prediction horizon, and nx and nu the sta
 | umin_steps / umax_steps | (E, nu, N). Componentwise control bounds for each environment and step |
 | Returned x / u | (E, nx, N+1) / (E, nu, N). x includes the initial state. The first receding-horizon control is u[:, :, 0] |
 
-For PyTorch, call Model.setup() and Model.solve_batch() from vendor/pimpc.py. For JAX, use PiMPCSolver(B, N, nx, nu) and solve(prob) from vendor/jax_pimpc.py. Follow the example's parameter mapping and keep persistent tensors on the training device. Put robot-specific joint ordering and contact geometry in the task adapter.
+For PyTorch, call Model.setup() and Model.solve_batch() from vendor/pimpc.py. For JAX, use PiMPCSolver(B, N, nx, nu) and solve(prob) from vendor/jax_pimpc.py. Importing vendor/jax_pimpc.py sets default values for XLA_PYTHON_CLIENT_PREALLOCATE, XLA_PYTHON_CLIENT_MEM_FRACTION=0.1, and XLA_FLAGS via os.environ.setdefault; when integrating into an existing JAX training process, set the desired environment variables or initialize the JAX backend before importing this module. Follow the example's parameter mapping and keep persistent tensors on the training device. Put robot-specific joint ordering and contact geometry in the task adapter.
 
 ## Integrating and evaluating a new task
 

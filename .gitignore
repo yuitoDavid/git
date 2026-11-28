@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local data, models, and experiment outputs
+*.npz
+!**/examples/*.npz
+*.pt
+*.pth
+*.ckpt
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db

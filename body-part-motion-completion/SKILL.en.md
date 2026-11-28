@@ -1,3 +1,8 @@
+---
+name: body-part-motion-completion
+description: Reconstruct a missing joint group from partial robot motions or reference trajectories. Supports custom target-robot joint groups for simulation data, demonstrations, and training references, and includes a runnable continuous joint-angle baseline.
+---
+
 # Body-part motion completion
 
 [简体中文](SKILL.md) | English
